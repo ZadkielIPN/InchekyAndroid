@@ -23,7 +23,6 @@ import android.view.MenuItem;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -349,8 +348,10 @@ public class ResourceFragment extends Fragment {
             }
             java.time.LocalTime now = java.time.LocalTime.now();
             new TimePickerDialog(requireContext(), (timePicker, hour, minute) ->
-                    input.setText(selected + "T" + String.format(
-                            java.util.Locale.ROOT, "%02d:%02d:00", hour, minute)),
+                    input.setText(getString(R.string.resource_datetime_value,
+                            selected,
+                            String.format(java.util.Locale.ROOT, "%02d:%02d:00",
+                                    hour, minute))),
                     now.getHour(), now.getMinute(), true).show();
         }, today.getYear(), today.getMonthValue() - 1, today.getDayOfMonth()).show();
     }
@@ -456,7 +457,8 @@ public class ResourceFragment extends Fragment {
                 continue;
             }
             TextView detail = new TextView(requireContext());
-            detail.setText(fieldLabel(field) + ": " + value);
+            detail.setText(getString(R.string.resource_field_value,
+                    fieldLabel(field), value));
             boolean price = "precio".equals(field) || "total".equals(field);
             detail.setTextColor(requireContext().getColor(
                     price ? R.color.accent : R.color.muted));
@@ -799,7 +801,7 @@ public class ResourceFragment extends Fragment {
 
     private MaterialCardView createDetailCard() {
         MaterialCardView card = new MaterialCardView(requireContext());
-        card.setCardBackgroundColor(requireContext().getColor(R.color.white));
+        card.setCardBackgroundColor(requireContext().getColor(R.color.surface));
         card.setRadius(getResources().getDimension(R.dimen.auth_card_radius));
         card.setCardElevation(getResources().getDimension(R.dimen.auth_card_elevation));
         card.setStrokeWidth(getResources().getDimensionPixelSize(R.dimen.card_stroke_width));
@@ -1025,8 +1027,7 @@ public class ResourceFragment extends Fragment {
                 .create();
         dialog.setOnShowListener(ignored -> {
             if (dialog.getWindow() != null) {
-                dialog.getWindow().setSoftInputMode(
-                        WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+                ImeInsetsHelper.configure(dialog.getWindow(), scroll);
             }
             configureEditorImeActions(inputs, dialog);
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
@@ -2003,7 +2004,7 @@ public class ResourceFragment extends Fragment {
                 .getDimensionPixelSize(R.dimen.card_stroke_width));
         layout.setBoxStrokeWidthFocused(getResources()
                 .getDimensionPixelSize(R.dimen.input_focused_stroke_width));
-        layout.setBoxBackgroundColor(requireContext().getColor(R.color.white));
+        layout.setBoxBackgroundColor(requireContext().getColor(R.color.surface));
         ColorStateList stroke = ContextCompat.getColorStateList(
                 requireContext(), R.color.input_stroke);
         if (stroke != null) {

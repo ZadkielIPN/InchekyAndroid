@@ -13,6 +13,7 @@ public class UsuarioResponse {
     private String apellido;
     private String email;
     private String rol;
+    private String uidNfc;
 
     public String getNombreCompleto() {
         String fullName = ((nombre == null ? "" : nombre) + " "

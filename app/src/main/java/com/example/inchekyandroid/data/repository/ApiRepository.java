@@ -80,6 +80,10 @@ public class ApiRepository {
         execute(api.delete(path, id), callback);
     }
 
+    public void monthlyReport(int year, int month, ResultCallback<JsonElement> callback) {
+        execute(api.monthlyReport(year, month), callback);
+    }
+
     public void createProduct(
             JsonElement request,
             File image,

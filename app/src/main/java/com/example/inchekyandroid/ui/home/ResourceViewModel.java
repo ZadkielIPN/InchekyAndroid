@@ -95,6 +95,14 @@ public class ResourceViewModel extends ViewModel {
         repository.delete(path, id, callback);
     }
 
+    public void monthlyReport(
+            int year,
+            int month,
+            ApiRepository.ResultCallback<JsonElement> callback
+    ) {
+        repository.monthlyReport(year, month, callback);
+    }
+
     public void emailTicket(
             long saleId,
             String recipient,

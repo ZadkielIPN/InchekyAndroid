@@ -57,6 +57,9 @@
             android:id="@+id/action_dashboard_to_sale"
             app:destination="@id/saleFragment" />
         <action
+            android:id="@+id/action_dashboard_to_monthly_report"
+            app:destination="@id/monthlyReportFragment" />
+        <action
             android:id="@+id/action_dashboard_to_login"
             app:destination="@id/loginFragment"
             app:popUpTo="@id/nav_graph"
@@ -84,4 +87,9 @@
         android:id="@+id/saleFragment"
         android:name="com.example.inchekyandroid.ui.home.SaleFragment"
         android:label="@string/home_create_ticket" />
+
+    <fragment
+        android:id="@+id/monthlyReportFragment"
+        android:name="com.example.inchekyandroid.ui.home.MonthlyReportFragment"
+        android:label="@string/monthly_report_title" />
 </navigation>

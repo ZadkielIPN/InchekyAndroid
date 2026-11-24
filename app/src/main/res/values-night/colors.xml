@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#60A5FA</color>
+    <color name="accent_dark">#1E40AF</color>
+    <color name="action_background">@color/accent_dark</color>
+    <color name="ink">#E2E8F0</color>
+    <color name="muted">#94A3B8</color>
+    <color name="muted_on_soft">#B6C5DD</color>
+    <color name="muted_on_line">#B6C5DD</color>
+    <color name="line">#334155</color>
+    <color name="soft">#0F172A</color>
+    <color name="surface">#1E293B</color>
+    <color name="sidebar_start">#0B1220</color>
+    <color name="sidebar_end">#172554</color>
+    <color name="sidebar_text">#E2E8F0</color>
+    <color name="chip_bg">#1E3A5F</color>
+    <color name="chip_text">#BFDBFE</color>
+    <color name="input_border">#475569</color>
+    <color name="input_halo">#4460A5FA</color>
+    <color name="topbar_user_border">#475569</color>
+    <color name="pager_disabled_alpha">#6694A3B8</color>
+    <color name="danger">#FCA5A5</color>
+    <color name="danger_border">#7F1D1D</color>
+    <color name="danger_pressed">#3B1D25</color>
+    <color name="error_notice_bg">#3B1D25</color>
+    <color name="success">#86EFAC</color>
+    <color name="success_bg">#123022</color>
+    <color name="success_notice_bg">#12352B</color>
+    <color name="success_notice_text">#6EE7B7</color>
+    <color name="featured_border">#166534</color>
+    <color name="featured_start">#10281B</color>
+    <color name="pos_price">#86EFAC</color>
+    <color name="auth_gradient_start">#0B1730</color>
+    <color name="auth_gradient_center">#0F172A</color>
+    <color name="auth_gradient_end">#172554</color>
+
+    <color name="auth_background">@color/soft</color>
+    <color name="auth_primary">@color/accent</color>
+    <color name="auth_ink">@color/ink</color>
+    <color name="auth_muted">@color/muted</color>
+    <color name="auth_error">@color/danger</color>
+    <color name="auth_success">@color/success</color>
+    <color name="auth_secondary">@color/accent</color>
+    <color name="card_outline">@color/line</color>
+    <color name="input_outline">@color/input_border</color>
+</resources>

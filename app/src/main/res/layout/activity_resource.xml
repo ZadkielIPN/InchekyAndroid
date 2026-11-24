@@ -98,7 +98,7 @@
         android:layout_marginBottom="@dimen/space_2"
         android:contentDescription="@string/resource_create"
         android:visibility="gone"
-        app:backgroundTint="@color/accent"
+        app:backgroundTint="@color/action_background"
         app:layout_constraintBottom_toTopOf="@id/resourcePager"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_add"

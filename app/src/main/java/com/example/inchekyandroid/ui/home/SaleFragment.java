@@ -18,7 +18,6 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -830,7 +829,7 @@ public class SaleFragment extends Fragment {
         confirmButton.setTextColor(requireContext().getColor(R.color.white));
         confirmButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         confirmButton.setBackgroundTintList(
-                ColorStateList.valueOf(requireContext().getColor(R.color.accent)));
+                ColorStateList.valueOf(requireContext().getColor(R.color.action_background)));
         confirmButton.setCornerRadius(
                 getResources().getDimensionPixelSize(R.dimen.button_corner_radius));
         confirmButton.setMinHeight(getResources().getDimensionPixelSize(R.dimen.touch_target_min));
@@ -859,8 +858,7 @@ public class SaleFragment extends Fragment {
                 sheet.setLayoutParams(params);
             }
             if (summaryDialog.getWindow() != null) {
-                summaryDialog.getWindow().setSoftInputMode(
-                        WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+                ImeInsetsHelper.configure(summaryDialog.getWindow(), root);
             }
         });
         summaryDialog.setOnDismissListener(ignored -> {

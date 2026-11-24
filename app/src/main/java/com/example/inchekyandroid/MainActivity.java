@@ -47,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
         RESOURCE_MENU_KEYS.put(R.id.menuPromotions, "promociones");
         RESOURCE_MENU_KEYS.put(R.id.menuSales, "ventas");
         RESOURCE_MENU_KEYS.put(R.id.menuSupplies, "abastecimientos");
+        RESOURCE_MENU_KEYS.put(R.id.menuMonthlyReport, "reporte-mensual");
     }
 
     private ActivityHostBinding binding;
@@ -243,6 +244,8 @@ public class MainActivity extends AppCompatActivity {
                 customer ? R.string.menu_customer_home : R.string.menu_dashboard);
         menu.findItem(R.id.menuProfile).setVisible(customer);
         menu.findItem(R.id.menuPurchases).setVisible(customer);
+        menu.findItem(R.id.menuMonthlyReport).setVisible(
+                "ADMINISTRADOR".equals(role));
         for (Map.Entry<Integer, String> entry : RESOURCE_MENU_KEYS.entrySet()) {
             menu.findItem(entry.getKey()).setVisible(
                     !customer && findResource(entry.getValue(), role) != null);
@@ -259,6 +262,8 @@ public class MainActivity extends AppCompatActivity {
             menuId = R.id.menuProfile;
         } else if (destination.getId() == R.id.saleFragment) {
             menuId = R.id.menuSales;
+        } else if (destination.getId() == R.id.monthlyReportFragment) {
+            menuId = R.id.menuMonthlyReport;
         } else if (destination.getId() == R.id.resourceFragment && arguments != null) {
             String key = arguments.getString("resource");
             if ("compras".equals(key)) {
@@ -284,6 +289,11 @@ public class MainActivity extends AppCompatActivity {
         if (item.getItemId() == R.id.menuProfile) {
             navController.popBackStack(R.id.dashboardFragment, false);
             navController.navigate(R.id.action_global_profile);
+            return true;
+        }
+        if (item.getItemId() == R.id.menuMonthlyReport) {
+            navController.popBackStack(R.id.dashboardFragment, false);
+            navController.navigate(R.id.action_dashboard_to_monthly_report);
             return true;
         }
         String resourceKey = item.getItemId() == R.id.menuPurchases

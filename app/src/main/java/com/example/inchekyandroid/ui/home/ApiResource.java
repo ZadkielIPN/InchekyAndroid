@@ -53,6 +53,7 @@ public final class ApiResource {
         }
         if ("ADMINISTRADOR".equals(role)) {
             return Arrays.asList(
+                    resource("reporte-mensual", "Reporte mensual", "reportes/contabilidad", false, false, false, false),
                     resource("clientes", "Clientes", "clientes", true, true, true, true),
                     resource("productos", "Productos", "productos", true, true, true, true),
                     resource("proveedores", "Proveedores", "proveedores", true, true, true, true),

@@ -68,4 +68,10 @@ public interface BackendApi {
             @Path("id") long saleId,
             @Query("emailDestino") String recipient
     );
+
+    @GET("reportes/contabilidad")
+    Call<JsonElement> monthlyReport(
+            @Query("anio") int year,
+            @Query("mes") int month
+    );
 }

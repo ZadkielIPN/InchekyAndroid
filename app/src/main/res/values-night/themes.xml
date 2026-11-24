@@ -6,10 +6,18 @@
         <item name="android:colorBackground">@color/soft</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/line</item>
+        <item name="colorOnSurfaceVariant">@color/muted_on_soft</item>
+        <item name="colorSurfaceContainerLowest">@color/soft</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/line</item>
         <item name="colorOutline">@color/line</item>
         <item name="colorError">@color/danger</item>
         <item name="android:colorAccent">@color/accent</item>
         <item name="textInputStyle">@style/Widget.Incheky.TextInputLayout</item>
         <item name="materialButtonStyle">@style/Widget.Incheky.Button.Primary</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Incheky.AlertDialog</item>
     </style>
 </resources>

@@ -204,6 +204,9 @@ public class DashboardFragment extends Fragment {
             if (featured) {
                 NavHostFragment.findNavController(this)
                         .navigate(R.id.action_dashboard_to_sale);
+            } else if ("reporte-mensual".equals(resource.key)) {
+                NavHostFragment.findNavController(this)
+                        .navigate(R.id.action_dashboard_to_monthly_report);
             } else {
                 openResource(resource.key);
             }
@@ -269,6 +272,8 @@ public class DashboardFragment extends Fragment {
                 return R.string.dashboard_admins_description;
             case "usuarios":
                 return R.string.dashboard_users_description;
+            case "reporte-mensual":
+                return R.string.dashboard_monthly_report_description;
             default:
                 return R.string.home_no_features;
         }
@@ -303,6 +308,8 @@ public class DashboardFragment extends Fragment {
                 return R.drawable.ic_person_gear;
             case "usuarios":
                 return R.drawable.ic_person_circle;
+            case "reporte-mensual":
+                return R.drawable.ic_receipt;
             default:
                 return R.drawable.ic_dashboard;
         }

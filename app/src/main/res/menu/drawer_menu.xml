@@ -41,6 +41,10 @@
             android:id="@+id/menuSupplies"
             android:icon="@drawable/ic_boxes"
             android:title="@string/menu_supplies" />
+        <item
+            android:id="@+id/menuMonthlyReport"
+            android:icon="@drawable/ic_receipt"
+            android:title="@string/menu_monthly_report" />
     </group>
     <group
         android:id="@+id/menuCustomerGroup"
