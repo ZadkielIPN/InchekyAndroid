@@ -1,31 +1,29 @@
 ---
 name: incheky-android-session-security
-description: Review or change Incheky Android login, logout, JSESSIONID persistence, session restoration, HTTP security errors or future Spring Security compatibility.
+description: Review or change Incheky Android authentication security, JWT bearer access tokens, refresh-token lifecycle, legacy JSESSIONID migration and Spring Security compatibility.
 ---
 
-# Incheky Android Session and Security
+# Incheky Android Authentication Security
 
-## Current baseline to verify
-- Android currently documents cookie-based HTTP session authentication using OkHttp and `SessionCookieJar`.
-- The session cookie is `JSESSIONID`; the app persists it in private SharedPreferences.
-- Session restoration calls the backend current-user endpoint. A locally stored cookie or user display model is not proof of a valid server session.
-- Verify current implementation before relying on these statements.
+## Approved target and current baseline
+The approved target is Spring Security with JWT bearer access tokens for protected REST API calls. This is an architectural decision, not proof that the backend migration is implemented.
+
+The historical/current baseline documented in this repository uses cookie-based HTTP session authentication with JSESSIONID, OkHttp and SessionCookieJar. Verify the actual branch and backend contract before every task. Preserve the existing flow until the coordinated backend migration and client rollout are ready.
 
 ## Rules
-- Preserve current login, registration, current-user, logout and NFC flows where applicable.
-- Never store passwords, bearer tokens or session IDs in application preferences.
-- Do not log cookies, passwords, authorization headers or session identifiers.
-- Use HTTPS in production; do not relax network security configuration to work around certificate or connectivity problems.
-- Clear local session state on logout and handle server-side invalidation. Treat 401 as unauthenticated and 403 as authenticated-but-forbidden unless backend behavior establishes otherwise.
-- Do not trust role values supplied by local storage or UI state for authorization.
-- Do not introduce JWT, refresh tokens, OAuth2 or stateless authentication unless the backend design explicitly implements them and all affected clients are coordinated.
+- Preserve standard login, NFC login, registration, current-user and logout flows unless the backend contract explicitly changes them.
+- Do not invent token endpoints, DTOs, claims, expiry or refresh rules. Use the backend-generated OpenAPI contract and inspect actual backend code.
+- Send access tokens in Authorization: Bearer only to the configured backend origin. Do not attach credentials to arbitrary hosts.
+- Keep short-lived access tokens in memory where practical. Store refresh credentials only through a Keystore-backed protected storage design; do not put plaintext bearer/refresh tokens in ordinary SharedPreferences.
+- Use a single-flight refresh strategy so parallel 401 responses do not rotate the same refresh token concurrently. Retry a request at most once after successful refresh; never refresh on 403.
+- On logout, clear local credentials and invoke the backend's actual refresh-token revocation contract. Handle expired, revoked and reused refresh-token families.
+- Keep role data from local storage/UI non-authoritative. The backend must authorize every operation and branch/sucursal scope.
+- Use HTTPS in production; do not relax network security configuration or certificate validation.
+- Never log passwords, tokens, cookies, Authorization headers, private keys or identifiers that can restore a session.
+- Preserve a deliberate compatibility plan for older installed Android releases that still use JSESSIONID. Do not remove the cookie path from the backend until adoption and rollback criteria are satisfied.
 
-## Future Spring Security migration
-Before adapting Android, inspect the implemented Spring Security filter chain, session policy, cookie attributes, CSRF requirements, CORS, login/logout endpoints, current-user response and 401/403 behavior.
-- Determine whether CSRF applies to the Android client and what token exchange the backend actually requires; never guess.
-- Preserve cookie persistence if the approved backend contract remains session-based.
-- If the backend deliberately changes the auth protocol, document the new contract and coordinate backend, Angular and Android changes in separate scoped changes.
-- Test login, session restoration, expiration, logout, anonymous requests and forbidden operations against an isolated environment.
+## Backend coordination
+Before changing Android auth, inspect the implemented Spring Security filter chain, JWT claims/issuer/audience, access-token expiry, refresh rotation/revocation, standard/NFC login, logout/current-user endpoints, 401/403 responses, and any browser-only refresh-cookie/CSRF requirements. Android should not receive or depend on browser-only refresh cookies unless the backend explicitly defines that protocol.
 
 ## Testing
-Test cookie persistence and clearing, invalid/expired sessions, 401/403 handling and existing login variants. Do not disable production security or use production credentials in tests.
+Test login variants, token attachment, refresh success/failure, concurrent refresh, expiry, logout/revocation, inactive accounts, 401/403 behavior, offline behavior and backward-compatibility/upgrade paths using isolated test credentials and endpoints.
