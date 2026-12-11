@@ -23,7 +23,15 @@ Coordina cambios en rutas, métodos, JSON, enums, paginación, status codes, mul
 Las Skills no se comunican ni sincronizan automáticamente. Copilot necesita acceso a los repositorios correspondientes o contexto de los archivos relevantes. No afirmes haber revisado o modificado un cliente si no fue así.
 
 ## Autenticación
-El baseline documentado es sesión HTTP con JSESSIONID, persistida por el cliente Android en SessionCookieJar/OkHttp. Verifica código y backend vigentes antes de cambiarlo. Spring Security está planeado, no implementado por el mero hecho de estar documentado. No infieras JWT ni stateless auth. Una migración debe definir explícitamente sesiones, CSRF, cookies, CORS, expiración, login/logout y respuestas 401/403 para ambos clientes.
+
+La arquitectura objetivo aprobada es JWT bearer access tokens validados por Spring Security. El baseline actual puede continuar usando sesión HTTP/JSESSIONID hasta el cutover; verifica la implementación real y OpenAPI antes de cambiar Android.
+
+- Backend es la fuente de verdad para emisión/validación de JWT, claims, refresh, rotación, revocación, roles, permisos, 401/403 y logout.
+- Android debe adjuntar Bearer tokens mediante OkHttp solo al host API configurado y proteger refresh credentials con Android Keystore.
+- Angular tiene requisitos de navegador distintos: su refresh mechanism debe resolver cookies HttpOnly/Secure, SameSite, CORS, CSRF y posibles dominios/BFF. No copies esa estrategia a Android.
+- Mantén login estándar y NFC, usuarios inactivos, roles/permisos y restricciones por sucursal.
+- Diseña rollout y rollback para versiones Android instaladas que todavía usen JSESSIONID. No retires compatibilidad antigua antes de tener criterios de adopción explícitos.
+- Actualiza los repositorios afectados con cambios separados y consume el OpenAPI generado real.
 
 ## Kotlin
 El código de aplicación actual es Java; los archivos Gradle usan Kotlin DSL. Son cosas distintas. La adopción de Kotlin se plantea como gradual y opcional. No hacer una reescritura ni mezclarla con migraciones de arquitectura, UI o seguridad. Seguir la Skill kotlin-adoption-roadmap.
