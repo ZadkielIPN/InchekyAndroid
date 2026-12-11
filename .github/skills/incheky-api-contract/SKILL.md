@@ -19,7 +19,7 @@ For every API change, verify:
 3. Request DTO fields, nullability, enum values and validation.
 4. Response body, content type, status codes and error shape.
 5. Multipart part names, file constraints and response behavior.
-6. Authentication requirements, cookie/session behavior and role authorization.
+6. Authentication requirements, JWT Bearer header, refresh lifecycle, legacy-session rollout behavior and role authorization.
 7. Existing consumers in both Angular and Android.
 
 ## Android implementation
