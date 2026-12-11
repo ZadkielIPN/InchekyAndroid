@@ -1,0 +1,41 @@
+---
+name: incheky-api-contract
+description: Change or review Incheky Android API integrations and coordinate request/response, pagination, uploads, errors and authentication contracts with backend and Angular.
+---
+
+# Incheky API Contract — Android
+
+## Source of truth
+- Backend repository: `ZadkielIPN/Incheky`.
+- Angular repository: `ZadkielIPN/InchekyAngular`.
+- Android repository: `ZadkielIPN/InchekyAndroid`.
+- Backend controllers, DTOs, validation, authorization and runtime behavior are authoritative. Use Springdoc `/v3/api-docs` when available to inspect the generated OpenAPI contract.
+- Do not treat a copied Android guide, TypeScript interface or hand-written Retrofit declaration as the authoritative contract.
+
+## Required comparison
+For every API change, verify:
+1. HTTP method and complete path including `/api` prefix.
+2. Path/query parameters, defaults and pagination base.
+3. Request DTO fields, nullability, enum values and validation.
+4. Response body, content type, status codes and error shape.
+5. Multipart part names, file constraints and response behavior.
+6. Authentication requirements, cookie/session behavior and role authorization.
+7. Existing consumers in both Angular and Android.
+
+## Android implementation
+- Keep endpoint declarations in the existing Retrofit API interfaces and orchestration in repositories.
+- Use typed request/response models. Match Gson field names and null handling exactly.
+- Keep page indexes and metadata consistent with the backend; do not infer response shape from UI.
+- Preserve multipart keys and let the HTTP library construct boundaries.
+- Distinguish unauthenticated (401), forbidden (403), missing (404), validation (400/422 as implemented), network and server errors.
+- Do not make protected calls public or hide errors to make the UI appear successful.
+
+## Cross-client coordination
+- A contract change may require coordinated commits in all affected repositories, but each repository is changed independently.
+- If a repository cannot be inspected, report it as unverified and list the exact impacted files/contracts to review.
+- Never claim Angular or backend was updated unless the corresponding repository was actually changed.
+- Update the API documentation and tests alongside implementation.
+- Frontend role filtering is not authorization; backend authorization remains mandatory.
+
+## Completion report
+Include old/new contract, clients inspected, files changed in each repository, compatibility risks and actual test results.
