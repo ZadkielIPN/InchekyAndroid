@@ -55,15 +55,18 @@ El backend es la fuente de verdad para rutas, métodos, DTOs, validaciones, cód
 - No cambies un request para que encaje en Android si eso contradice backend o Angular.
 - La especificación OpenAPI servida por Springdoc en el backend es la referencia generada; consulta el endpoint `/v3/api-docs` del entorno correspondiente cuando esté disponible. La guía y los modelos cliente son referencias auxiliares, no una fuente superior al código/contrato desplegado.
 
-## Sesión y seguridad
+## Autenticación y seguridad
 
-- El flujo actual documentado usa sesión HTTP y cookie `JSESSIONID`, persistida por `SessionCookieJar` en preferencias privadas.
-- La cookie guardada no demuestra que la sesión siga vigente. Confirma la sesión con el endpoint real de usuario actual y maneja 401/403 de forma diferenciada.
-- No introduzcas JWT, bearer tokens, refresh tokens ni almacenamiento de credenciales sin una decisión explícita y un contrato backend implementado.
-- No registres contraseñas, cookies, identificadores de sesión, tokens ni encabezados de autorización.
-- Usa HTTPS en producción. No amplíes tráfico HTTP claro ni permisos de red como solución rápida.
-- El filtrado de opciones por rol es UX; el backend debe autorizar cada operación.
-- Spring Security está planeado, pero no se debe asumir que ya existe ni anticipar su diseño. Para cambios de seguridad, carga `.github/skills/incheky-android-session-security/SKILL.md` y coordina los cambios con backend y Angular.
+- La arquitectura objetivo aprobada es Spring Security con JWT bearer access tokens para las operaciones protegidas.
+- La implementación actual documentada puede seguir usando HttpSession/JSESSIONID y SessionCookieJar. No afirmes que JWT está implementado ni retires el mecanismo actual hasta que backend publique el nuevo contrato y exista un plan de rollout para las versiones Android instaladas.
+- Después del cutover, envía access tokens mediante Authorization: Bearer solo al host de API configurado.
+- Mantén access tokens en memoria cuando sea práctico y protege refresh credentials mediante almacenamiento respaldado por Android Keystore; no guardes bearer/refresh tokens en SharedPreferences ordinarias en texto plano.
+- Implementa renovación single-flight, reintento máximo una vez tras renovar y manejo distinto de 401 (no autenticado) y 403 (prohibido).
+- Conserva login estándar, NFC, registro, usuario actual y logout según el contrato real.
+- No confíes en roles guardados localmente; backend aplica roles, permisos y ámbito de sucursal.
+- Nunca registres contraseñas, cookies, identificadores de sesión, tokens, Authorization headers o claves privadas.
+- Usa HTTPS en producción y no relajes la configuración TLS para resolver errores.
+- Para cambios de seguridad carga `.github/skills/incheky-android-session-security/SKILL.md` y `.github/skills/incheky-api-contract/SKILL.md`; coordina con backend y Angular.
 
 ## Configuración y secretos
 
