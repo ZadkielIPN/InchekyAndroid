@@ -29,10 +29,13 @@ description: Implement or review Incheky Android features, UI, Java/Kotlin code,
 - Do not introduce Jetpack Compose or a new UI framework without a separate approved migration plan.
 
 ## Data and networking
-- Reuse Retrofit, Gson, OkHttp, repositories and the existing cookie jar.
-- Keep API paths and DTOs aligned with backend source code and OpenAPI.
-- Handle HTTP errors and network failures explicitly; never swallow errors silently.
+- Reuse Retrofit, Gson, OkHttp, repositories and existing API interfaces.
+- Keep API paths and DTOs aligned with backend source code and generated OpenAPI.
+- The approved target authentication is JWT Bearer. Do not replace the existing cookie jar or change API calls until the backend contract and rollout explicitly enable the migration.
+- After cutover, attach access tokens through an OkHttp interceptor only to the configured backend origin. Keep access tokens in memory where practical and use Android Keystore-backed protected storage for refresh credentials.
+- Implement single-flight refresh and bounded retry for 401 only; do not refresh on 403. Never log tokens or Authorization headers.
 - Keep file upload multipart names and content types identical to the backend contract.
+- Handle HTTP errors and network failures explicitly; never swallow errors silently.
 
 ## Completion report
 List behavior changed, files touched, API compatibility impact, Gradle tasks/tests actually run and any unverified assumptions.
