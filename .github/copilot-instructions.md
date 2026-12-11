@@ -86,3 +86,11 @@ El backend es la fuente de verdad para rutas, métodos, DTOs, validaciones, cód
 - `incheky-api-contract`: contratos compartidos con Spring Boot y Angular.
 - `incheky-android-session-security`: cookies, sesión y futura integración Spring Security.
 - `android-testing`: estrategia y ejecución de pruebas Android.
+
+
+## Coordinación con los otros clientes
+- Backend: https://github.com/ZadkielIPN/Incheky (master).
+- Angular: https://github.com/ZadkielIPN/InchekyAngular (master).
+- Android: https://github.com/ZadkielIPN/InchekyAndroid (main).
+- En cambios de contrato, sesión, roles o reglas de negocio, consulta los repositorios afectados y sigue `CROSS_CLIENT_COORDINATION.md`.
+- Las Skills no se comunican ni sincronizan automáticamente; declara cualquier repositorio que no hayas podido inspeccionar.
