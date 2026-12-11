@@ -29,4 +29,6 @@ El baseline documentado es sesión HTTP con JSESSIONID, persistida por el client
 El código de aplicación actual es Java; los archivos Gradle usan Kotlin DSL. Son cosas distintas. La adopción de Kotlin se plantea como gradual y opcional. No hacer una reescritura ni mezclarla con migraciones de arquitectura, UI o seguridad. Seguir la Skill kotlin-adoption-roadmap.
 
 ## OpenAPI
-La documentación Swagger/OpenAPI del backend es la referencia inicial. Una especificación estática versionada debe formalizarse a partir de la implementación real, revisarse en PR y validarse contra backend y clientes. No inventar endpoints ni mantener una especificación manual divergente.
+El backend es la fuente de verdad. Su workflow [OpenAPI contract](https://github.com/ZadkielIPN/Incheky/actions/workflows/openapi-contract.yml) genera el documento desde la revisión backend y lo valida antes de publicar el artefacto `incheky-openapi-<commit-sha>`. Descarga el artefacto de una ejecución exitosa para revisar rutas, parámetros, esquemas JSON y respuestas antes de modificar Retrofit APIs, DTOs, modelos o mappers.
+
+La salida actual es un artefacto generado por ejecución, no todavía un archivo estático versionado ni una comparación automática de breaking changes. No inventar endpoints ni mantener una especificación manual divergente. Los cambios incompatibles requieren revisión explícita y pruebas en backend y clientes.
