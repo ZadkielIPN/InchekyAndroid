@@ -40,3 +40,24 @@ El código de aplicación actual es Java; los archivos Gradle usan Kotlin DSL. S
 El backend es la fuente de verdad. Su workflow [OpenAPI contract](https://github.com/ZadkielIPN/Incheky/actions/workflows/openapi-contract.yml) genera el documento desde la revisión backend y lo valida antes de publicar el artefacto `incheky-openapi-<commit-sha>`. Descarga el artefacto de una ejecución exitosa para revisar rutas, parámetros, esquemas JSON y respuestas antes de modificar Retrofit APIs, DTOs, modelos o mappers.
 
 La salida actual es un artefacto generado por ejecución, no todavía un archivo estático versionado ni una comparación automática de breaking changes. No inventar endpoints ni mantener una especificación manual divergente. Los cambios incompatibles requieren revisión explícita y pruebas en backend y clientes.
+
+
+## Roadmap por fases y flujo de entrega
+
+El roadmap completo está en docs/roadmap/PLAN-MAESTRO-INCH​​EKY.md. Las copias de los tres repositorios deben mantenerse idénticas. Todas las fases están pendientes de auditoría hasta contrastarlas con el código.
+
+Usa los tres prompts reutilizables de .github/prompts/:
+- /planificar-fase: Plan mode, inspección y propuesta de una fase; no cambia archivos.
+- /implementar-fase: Agent mode, implementa únicamente el plan aprobado.
+- /auditar-fase: revisión de solo lectura antes de integrar.
+
+No crear un prompt por fase. El identificador y alcance se toman del roadmap.
+
+### Ramas, CI y despliegue
+
+- Backend y Angular: ramas feature y PR hacia master. Android: rama feature y PR hacia main.
+- CI de backend y Angular valida pushes a ramas de trabajo y Pull Requests; esas validaciones no despliegan.
+- Azure App Service y Azure Static Web Apps solo reciben despliegues automáticos después de un push a master tras el merge.
+- Los cambios solo de documentación, Skills, instrucciones o prompts se excluyen de workflows de despliegue. No se excluyen de la validación de PR.
+- No deshabilitar Actions por fase ni ejecutar despliegues desde ramas feature.
+- Agrupar cambios de fase en un commit coherente por repositorio, no un commit por archivo.
