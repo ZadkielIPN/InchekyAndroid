@@ -22,6 +22,13 @@ For every API change, verify:
 6. Authentication requirements, JWT Bearer header, refresh lifecycle, legacy-session rollout behavior and role authorization.
 7. Existing consumers in both Angular and Android.
 
+## Authentication target and compatibility
+- The approved target is Spring Security with JWT bearer access tokens. Verify the backend implementation and generated OpenAPI; the existing app may still be on JSESSIONID until coordinated rollout.
+- Do not invent token endpoints or DTOs. Preserve standard/NFC login, registration, current-user and logout semantics unless the backend contract changes them.
+- Use Authorization: Bearer only for the configured backend origin. Keep access tokens in memory where practical; protect refresh credentials with Android Keystore-backed storage, never plaintext SharedPreferences.
+- Coordinate refresh rotation, concurrency, reuse detection, revocation, logout, inactive-user behavior and 401/403 semantics with backend.
+- Keep installed-client compatibility and rollback explicit before removing the legacy cookie path.
+
 ## Android implementation
 - Keep endpoint declarations in the existing Retrofit API interfaces and orchestration in repositories.
 - Use typed request/response models. Match Gson field names and null handling exactly.
